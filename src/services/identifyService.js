@@ -51,8 +51,8 @@ class IdentifyService {
    */
   async createContact(email, phoneNumber, linkedId, linkPrecedence) {
     const query = `
-      INSERT INTO "Contact" (email, "phoneNumber", "linkedId", "linkPrecedence")
-      VALUES ($1, $2, $3, $4)
+      INSERT INTO "Contact" (email, "phoneNumber", "linkedId", "linkPrecedence", "createdAt", "updatedAt")
+      VALUES ($1, $2, $3, $4, NOW(), NOW())
       RETURNING *
     `;
     const result = await pool.query(query, [email || null, phoneNumber || null, linkedId, linkPrecedence]);
